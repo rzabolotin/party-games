@@ -1,4 +1,4 @@
-import type { DeckType, Faction, Lang, QuestFinaleKind } from '~/types'
+import type { DeckType, Faction, JustOneResult, Lang, QuestFinaleKind } from '~/types'
 
 /** Название приложения — одна запись; в манифесте продублировано в nuxt.config.ts. */
 export const APP_NAME = 'Костёр'
@@ -140,6 +140,44 @@ export interface Messages {
   aliasNewGame: string
   aliasResumeTitle: string
   aliasResume: string
+  justOne: string
+  justOneSubtitle: string
+  justOneRulesTitle: string
+  /** Пункты «Как играть» на экране начала. */
+  justOneRules: string[]
+  justOneCards: string
+  justOneLevels: string
+  /** Почему «Начать» недоступна; выводится над кнопкой. */
+  justOneNoLevels: string
+  justOneStart: string
+  /** Счётчик в шапке: {x} — угадано, {y} — осталось карт. */
+  justOneCounter: string
+  justOneExit: string
+  justOneExitConfirm: string
+  justOneResumeTitle: string
+  justOneResume: string
+  justOneNewGame: string
+  justOneHandoff: string
+  justOneHandoffNote: string
+  justOneReveal: string
+  justOneOtherWord: string
+  justOneAllWritten: string
+  /** Напоминалка на сверке подсказок. */
+  justOneCheck: string
+  /** Кнопки итога раунда; они же — заголовок экрана итога. */
+  justOneResults: Record<JustOneResult, string>
+  justOneWordWas: string
+  justOneKept: string
+  /** Сколько карт сгорело за раунд. */
+  justOneBurned: Record<1 | 2, string>
+  justOneNext: string
+  justOneUndo: string
+  /** Финал: {x} — угадано, {n} — карт в колоде. */
+  justOneFinal: string
+  /** Оценки по доле угаданных: 100%, от 85%, от 70%, от 50%, от 30%, меньше 30%. */
+  justOneRatings: string[]
+  justOneRematch: string
+  justOneSetup: string
   danetki: string
   danetkiSubtitle: string
   danetkiRulesTitle: string
@@ -419,6 +457,57 @@ export const messages: Record<Lang, Messages> = {
     aliasNewGame: 'Новая игра',
     aliasResumeTitle: 'Продолжить партию?',
     aliasResume: 'Продолжить',
+    justOne: 'Just One',
+    justOneSubtitle: 'Угадай по подсказкам',
+    justOneRulesTitle: 'Как играть',
+    justOneRules: [
+      'Все играют вместе против колоды. Угадывающий каждый раунд меняется по кругу.',
+      'Угадывающий отворачивается, остальные смотрят слово и пишут на листочках по одной подсказке. Совещаться нельзя. Кто-то не знает слово — возьмите другое.',
+      'Нельзя однокоренные слова, переводы, выдуманные слова и написание по буквам.',
+      'Одинаковые подсказки вычёркиваются все, похожие и запрещённые тоже. Угадывающий видит остальные и делает одну попытку или пасует.',
+      'Угадал — карта в копилку. Пропуск — карта сгорает. Ошибся — сгорает и следующая.',
+    ],
+    justOneCards: 'Карт в колоде',
+    justOneLevels: 'Слова',
+    justOneNoLevels: 'Отметьте хотя бы один уровень слов.',
+    justOneStart: 'Начать',
+    justOneCounter: 'угадано {x} · осталось {y}',
+    justOneExit: 'Выйти',
+    justOneExitConfirm: 'Выйти из партии? Счёт сохранится, её можно будет продолжить.',
+    justOneResumeTitle: 'Продолжить партию?',
+    justOneResume: 'Продолжить',
+    justOneNewGame: 'Новая игра',
+    justOneHandoff: 'Угадывающий — отвернись',
+    justOneHandoffNote: 'Угадывает следующий по кругу.',
+    justOneReveal: 'Тапни, чтобы увидеть слово',
+    justOneOtherWord: 'Другое слово',
+    justOneAllWritten: 'Все записали',
+    justOneCheck:
+      'Покажите подсказки друг другу. Одинаковые вычеркните все, похожие и запрещённые тоже. Потом угадывающий поворачивается.',
+    justOneResults: {
+      guessed: '✅ Угадал',
+      passed: '⏭ Пропуск',
+      wrong: '❌ Ошибся',
+    },
+    justOneWordWas: 'Загаданное слово',
+    justOneKept: 'Карта в копилке',
+    justOneBurned: {
+      1: 'Сгорела 1 карта',
+      2: 'Сгорели 2 карты',
+    },
+    justOneNext: 'Дальше',
+    justOneUndo: 'Отменить',
+    justOneFinal: 'Угадано {x} из {n}',
+    justOneRatings: [
+      'Вы что, телепаты?',
+      'Почти без промаха. Подозрительно.',
+      'Крепкая команда, мысли сходятся.',
+      'Неплохо, через раз на одной волне.',
+      'Ассоциации у вас… своеобразные.',
+      'Ну, зато весело было.',
+    ],
+    justOneRematch: 'Ещё партия',
+    justOneSetup: 'Настройки',
     danetki: 'Данетки',
     danetkiSubtitle: 'Загадочные истории',
     danetkiRulesTitle: 'Как играть',
@@ -729,6 +818,57 @@ export const messages: Record<Lang, Messages> = {
     aliasNewGame: 'New game',
     aliasResumeTitle: 'Continue the game?',
     aliasResume: 'Continue',
+    justOne: 'Just One',
+    justOneSubtitle: 'Guess from the clues',
+    justOneRulesTitle: 'How to play',
+    justOneRules: [
+      'Everyone plays together against the deck. The guesser changes every round, going around the circle.',
+      'The guesser looks away. The others see the word and each write one clue on paper. No talking. If someone does not know the word, take another one.',
+      'No words with the same root, no translations, no made-up words and no spelling.',
+      'Cross out all clues that are the same, and similar or banned ones too. The guesser sees the rest and makes one guess or passes.',
+      'Right — the card is yours. Pass — the card is lost. Wrong — the next card is lost too.',
+    ],
+    justOneCards: 'Cards in the deck',
+    justOneLevels: 'Words',
+    justOneNoLevels: 'Pick at least one word level.',
+    justOneStart: 'Start',
+    justOneCounter: 'guessed {x} · left {y}',
+    justOneExit: 'Exit',
+    justOneExitConfirm: 'Leave the game? The score is saved and you can continue later.',
+    justOneResumeTitle: 'Continue the game?',
+    justOneResume: 'Continue',
+    justOneNewGame: 'New game',
+    justOneHandoff: 'Guesser, look away',
+    justOneHandoffNote: 'The next player in the circle guesses.',
+    justOneReveal: 'Tap to see the word',
+    justOneOtherWord: 'Another word',
+    justOneAllWritten: 'Everyone is done',
+    justOneCheck:
+      'Show your clues to each other. Cross out all clues that are the same, and similar or banned ones too. Then the guesser turns around.',
+    justOneResults: {
+      guessed: '✅ Right',
+      passed: '⏭ Pass',
+      wrong: '❌ Wrong',
+    },
+    justOneWordWas: 'The word was',
+    justOneKept: 'The card is yours',
+    justOneBurned: {
+      1: '1 card lost',
+      2: '2 cards lost',
+    },
+    justOneNext: 'Next',
+    justOneUndo: 'Undo',
+    justOneFinal: 'Guessed {x} of {n}',
+    justOneRatings: [
+      'Can you all read minds?',
+      'Nearly perfect. We are watching you.',
+      'Great team, great clues.',
+      'Not bad at all.',
+      'Some of those clues were… creative.',
+      'Well, at least it was fun.',
+    ],
+    justOneRematch: 'Play again',
+    justOneSetup: 'Settings',
     danetki: 'Lateral puzzles',
     danetkiSubtitle: 'Mystery stories',
     danetkiRulesTitle: 'How to play',

@@ -36,6 +36,11 @@ const settings = useSettings()
           <template #icon><GameIcon name="alias" /></template>
         </MenuRow>
       </li>
+      <li>
+        <MenuRow to="/just-one" :title="t.justOne" :note="t.justOneSubtitle">
+          <template #icon><GameIcon name="just-one" /></template>
+        </MenuRow>
+      </li>
       <!-- Данетки есть не на всех языках: без историй строка не показывается. -->
       <li v-if="hasStories(settings.lang)">
         <MenuRow to="/danetki" :title="t.danetki" :note="t.danetkiSubtitle">

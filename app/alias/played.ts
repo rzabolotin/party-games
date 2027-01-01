@@ -1,7 +1,8 @@
 import { ALIAS_LEVELS, LANGS, type Lang } from '~/types'
 import { words } from '~/alias/levels'
 
-const STORAGE_KEY = 'koster.alias-played'
+/** Ключ сыгранных слов Alias; у Just One свой ключ в том же формате. */
+export const ALIAS_PLAYED_KEY = 'koster.alias-played'
 
 /**
  * Сыгранные слова по `<lang>-<level>` — ровно в таком виде лежат в localStorage.
@@ -14,8 +15,8 @@ type Played = Record<string, string[]>
  * так что уровень по слову восстанавливается при записи. Битые записи и слова,
  * которых больше нет в контенте, отбрасываются.
  */
-export function loadPlayed(lang: Lang): Set<string> {
-  const raw = read()
+export function loadPlayed(storageKey: string, lang: Lang): Set<string> {
+  const raw = read(storageKey)
   const played = new Set<string>()
   for (const level of ALIAS_LEVELS) {
     const entry = raw[`${lang}-${level}`]
@@ -27,8 +28,8 @@ export function loadPlayed(lang: Lang): Set<string> {
 }
 
 /** Пишет сыгранные слова языка по уровням; записи другого языка остаются как были. */
-export function savePlayed(lang: Lang, played: ReadonlySet<string>) {
-  const raw = read()
+export function savePlayed(storageKey: string, lang: Lang, played: ReadonlySet<string>) {
+  const raw = read(storageKey)
   const next: Played = {}
   for (const other of LANGS) {
     for (const level of ALIAS_LEVELS) {
@@ -43,24 +44,24 @@ export function savePlayed(lang: Lang, played: ReadonlySet<string>) {
     }
   }
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(next))
+    localStorage.setItem(storageKey, JSON.stringify(next))
   } catch {
     // Хранилище недоступно или переполнено — слова не повторяются хотя бы в этой партии.
   }
 }
 
 /** «Сбросить весь прогресс» в настройках: все уровни всех языков — с нуля. */
-export function clearPlayed() {
+export function clearPlayed(storageKey: string) {
   try {
-    localStorage.removeItem(STORAGE_KEY)
+    localStorage.removeItem(storageKey)
   } catch {
     // Нечего стирать.
   }
 }
 
-function read(): Record<string, unknown> {
+function read(storageKey: string): Record<string, unknown> {
   try {
-    const raw: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null')
+    const raw: unknown = JSON.parse(localStorage.getItem(storageKey) ?? 'null')
     return typeof raw === 'object' && raw !== null && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {}
   } catch {
     return {}

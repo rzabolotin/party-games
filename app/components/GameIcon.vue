@@ -4,12 +4,12 @@ import type { RoleId } from '~/types'
 /**
  * Рисунки мини-игр: роли «Мафии», группа игроков, луна на рубашке карты,
  * шпион и таймер для «Шпиона», облачко реплики для Alias, вопрос с замочной скважиной для «Данеток»,
- * кубок Грааля для Quest.
+ * кубок Грааля для Quest, листок с карандашом для Just One.
  * Рисуем сами, а не берём готовый набор: приложение офлайновое, иконки должны ехать
  * внутри бандла и краситься в цвет стороны, а `currentColor` это и даёт.
  * Сетка 64×64, только обводка — линия одинаково читается и в строке 24px, и на карте 84px.
  */
-defineProps<{ name: RoleId | 'players' | 'moon' | 'spy' | 'timer' | 'alias' | 'danetki' | 'quest' }>()
+defineProps<{ name: RoleId | 'players' | 'moon' | 'spy' | 'timer' | 'alias' | 'danetki' | 'quest' | 'just-one' }>()
 </script>
 
 <template>
@@ -115,6 +115,15 @@ defineProps<{ name: RoleId | 'players' | 'moon' | 'spy' | 'timer' | 'alias' | 'd
       <path d="M15 16h34" />
       <path d="M32 37v11M27 42h10" />
       <path d="M20 57c0-5 5-9 12-9s12 4 12 9z" />
+    </g>
+
+    <!-- Just One: листок с загнутым углом и одной строкой, карандаш наискосок пишет на нём -->
+    <g v-else-if="name === 'just-one'">
+      <path d="M38 35v21H10V8h20l8 8v3" />
+      <path d="M30 8v8h8" />
+      <path d="M16 46h18" />
+      <path d="M53 7l6 6-20 20-9 3 3-9z" />
+      <path d="M49 11l6 6" />
     </g>
 
     <!-- Рубашка карты: ночь -->

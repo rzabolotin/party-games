@@ -134,6 +134,40 @@ export interface AliasGame {
   finished: boolean
 }
 
+/** Экран начала Just One. */
+export interface JustOneSetup {
+  /** Карт в колоде, по умолчанию 13. */
+  cards: 7 | 13 | 20
+  /** Уровни слов Alias, по умолчанию ['easy', 'normal']; пустой список допустим — тогда начать нельзя. */
+  levels: AliasLevel[]
+}
+
+/** Итог раунда Just One: угадал, пропуск или ошибся. */
+export const JUST_ONE_RESULTS = ['guessed', 'passed', 'wrong'] as const
+export type JustOneResult = (typeof JUST_ONE_RESULTS)[number]
+
+/** Партия Just One. Уровни и размер колоды снимаются с экрана начала на старте. */
+export interface JustOneGame {
+  lang: Lang
+  levels: AliasLevel[]
+  /** Размер колоды партии. */
+  cards: number
+  /** Карт в колоде, включая текущую. */
+  left: number
+  guessed: number
+  /** Слово текущего раунда; null — ещё не выдано. */
+  word: string | null
+  /** Итог последнего раунда для экрана итога и «Отменить»; null — раунд не закрыт. */
+  last: { result: JustOneResult; word: string; burned: number } | null
+}
+
+/** Состояние Just One — ровно в таком виде лежит в localStorage. */
+export interface JustOneState {
+  setup: JustOneSetup
+  /** Незаконченная партия. */
+  game: JustOneGame | null
+}
+
 /** Тон данетки: мрачные — про смерти и преступления, по умолчанию не выдаются. */
 export const DANETKA_TONES = ['light', 'dark'] as const
 export type DanetkaTone = (typeof DANETKA_TONES)[number]

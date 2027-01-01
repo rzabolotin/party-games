@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { clearPlayed } from '~/alias/played'
+import { ALIAS_PLAYED_KEY, clearPlayed } from '~/alias/played'
 import { clearDanetki } from '~/composables/useDanetki'
+import { JUST_ONE_PLAYED_KEY } from '~/composables/useJustOne'
 import { useMessages } from '~/composables/useMessages'
 import { useProgress } from '~/composables/useProgress'
 import { clearQuest } from '~/composables/useQuest'
@@ -38,7 +39,9 @@ function resetProgress() {
   if (!confirm(t.value.resetConfirm)) return
   progress.clear()
   // Сыгранные слова Alias — тоже с нуля; состав и сохранённая партия остаются.
-  clearPlayed()
+  clearPlayed(ALIAS_PLAYED_KEY)
+  // Сыгранные слова Just One — так же; экран начала и незаконченная партия остаются.
+  clearPlayed(JUST_ONE_PLAYED_KEY)
   // Данетки — целиком: разгаданные, текущие истории и переключатель мрачных.
   clearDanetki()
   // Quest — целиком: состав, а позже и сыгранные походы с незаконченной партией.

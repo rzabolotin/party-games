@@ -14,7 +14,7 @@ import {
   type AliasTurn,
 } from '~/alias/game'
 import { levels, teamEmojis, words } from '~/alias/levels'
-import { loadPlayed, savePlayed } from '~/alias/played'
+import { ALIAS_PLAYED_KEY, loadPlayed, savePlayed } from '~/alias/played'
 import { ALIAS_MAX_PLAYERS, TARGETS, TURN_SECONDS, useAliasSetup } from '~/composables/useAliasSetup'
 import { useCountdown } from '~/composables/useCountdown'
 import { useMessages } from '~/composables/useMessages'
@@ -68,7 +68,7 @@ let played = new Set<string>()
 
 function begin(next: AliasGame) {
   game.value = next
-  played = loadPlayed(next.lang)
+  played = loadPlayed(ALIAS_PLAYED_KEY, next.lang)
   saveGame(next)
   stage.value = 'handoff'
 }
@@ -80,7 +80,7 @@ function start() {
 
 /** «Продолжить»: ход той же команды с тем же объясняющим, прерванный ход начинается заново. */
 function resume() {
-  played = loadPlayed(game.value!.lang)
+  played = loadPlayed(ALIAS_PLAYED_KEY, game.value!.lang)
   stage.value = 'handoff'
 }
 
@@ -147,7 +147,7 @@ function nextWord() {
   const drawn = drawWord(pool, rules.levels, played)
   // Сыгранным слово становится в момент показа — и пропущенное, и последнее, и из сброшенного хода.
   played.add(drawn.word)
-  savePlayed(lang, played)
+  savePlayed(ALIAS_PLAYED_KEY, lang, played)
   word.value = drawn.word
 }
 
